@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Machine Project | Vinesh Jagwani</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            width: 100%;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .atm-machine {
+            background: linear-gradient(45deg, #2c3e50, #4a69bd);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .atm-screen {
+            background: #c7ecee;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 300px;
+            color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .screen-header {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #1e3799;
+            border-bottom: 2px solid #1e3799;
+            padding-bottom: 5px;
+        }
+        
+        .balance-display {
+            background: #dff9fb;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .transaction-history {
+            max-height: 150px;
+            overflow-y: auto;
+            background: #dff9fb;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dashed #7ed6df;
+        }
+        
+        .atm-keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .key {
+            background: #130f40;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .key:hover {
+            background: #30336b;
+            transform: translateY(-2px);
+        }
+        
+        .key:active {
+            transform: translateY(1px);
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .action-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .withdraw-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .deposit-btn {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .balance-btn {
+            background: #3498db;
+            color: white;
+        }
+        
+        .history-btn {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .portfolio {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1a2a6c;
+        }
+        
+        .project-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .feature i {
+            font-size: 2rem;
+            color: #1a2a6c;
+            margin-bottom: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: #1a2a6c;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #b21f1f;
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .atm-machine, .portfolio {
+                width: 95%;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ATM Machine Project</h1>
+            <p>Java-based ATM simulation using OOP principles, JavaFX, and Data Structures</p>
+        </header>
+        
+        <div class="content">
+            <div class="atm-machine">
+                <div class="atm-screen">
+                    <div class="screen-header">Welcome to ATM</div>
+                    <div class="balance-display">$<span id="balance">2300.00</span></div>
+                    <div id="message">Please select a transaction</div>
+                    
+                    <div class="transaction-history">
+                        <div class="screen-header">Transaction History</div>
+                        <div id="transaction-list">
+                            <div class="transaction-item">
+                                <span>Initial Balance</span>
+                                <span>$2300.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="atm-keypad">
+                    <button class="key" onclick="appendAmount('1')">1</button>
+                    <button class="key" onclick="appendAmount('2')">2</button>
+                    <button class="key" onclick="appendAmount('3')">3</button>
+                    <button class="key" onclick="appendAmount('4')">4</button>
+                    <button class="key" onclick="appendAmount('5')">5</button>
+                    <button class="key" onclick="appendAmount('6')">6</button>
+                    <button class="key" onclick="appendAmount('7')">7</button>
+                    <button class="key" onclick="appendAmount('8')">8</button>
+                    <button class="key" onclick="appendAmount('9')">9</button>
+                    <button class="key" onclick="clearAmount()">C</button>
+                    <button class="key" onclick="appendAmount('0')">0</button>
+                    <button class="key" onclick="appendAmount('.')">.</button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn withdraw-btn" onclick="withdraw()">Withdraw</button>
+                    <button class="action-btn deposit-btn" onclick="deposit()">Deposit</button>
+                    <button class="action-btn balance-btn" onclick="checkBalance()">Check Balance</button>
+                    <button class="action-btn history-btn" onclick="showHistory()">Transaction History</button>
+                </div>
+            </div>
+            
+            <div class="portfolio">
+                <div class="portfolio-header">
+                    <h2>Vinesh Jagwani</h2>
+                    <p>Motivated Web Developer skilled in Java, JavaScript, and Web Technologies</p>
+                </div>
+                
+                <div class="project-details">
+                    <p>I'm a Computer Science student at Igra University (Official), having completed my 4th semester. As part of a CCP task, I built an ATM machine project using OOP, JavaFX, and DSA.</p>
+                    <p>The ATM lets users check balance, withdraw cash, visit transaction history, and set card passwords.</p>
+                </div>
+                
+                <h3>Project Features</h3>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h4>Withdraw Cash</h4>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-piggy-bank"></i>
+                        <h4>Deposit Money</h4>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-wallet"></i>
+                        <h4>Check Balance</h4>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-history"></i>
+                        <h4>Transaction History</h4>
+                    </div>
+                </div>
+                
+                <h3>Technologies Used</h3>
+                <ul>
+                    <li>Java Programming Language</li>
+                    <li>Object-Oriented Programming (OOP)</li>
+                    <li>JavaFX for GUI</li>
+                    <li>Data Structures and Algorithms</li>
+                </ul>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Vinesh Jagwani - ATM Machine Project</p>
+        </footer>
+    </div>
+
+    <script>
+        let balance = 2300.00;
+        let currentAmount = '';
+        let transactions = [
+            { type: 'Initial Balance', amount: 2300.00, date: new Date().toLocaleString() }
+        ];
+        
+        function updateBalance() {
+            document.getElementById('balance').textContent = balance.toFixed(2);
+        }
+        
+        function updateMessage(msg) {
+            document.getElementById('message').textContent = msg;
+        }
+        
+        function appendAmount(value) {
+            if (value === '.' && currentAmount.includes('.')) return;
+            
+            currentAmount += value;
+            updateMessage('Amount: $' + currentAmount);
+        }
+        
+        function clearAmount() {
+            currentAmount = '';
+            updateMessage('Please select a transaction');
+        }
+        
+        function withdraw() {
+            if (!currentAmount || isNaN(parseFloat(currentAmount))) {
+                updateMessage('Please enter a valid amount');
+                return;
+            }
+            
+            const amount = parseFloat(currentAmount);
+            if (amount <= 0) {
+                updateMessage('Amount must be positive');
+                return;
+            }
+            
+            if (amount > balance) {
+                updateMessage('Insufficient funds');
+                return;
+            }
+            
+            balance -= amount;
+            updateBalance();
+            transactions.push({ type: 'Withdrawal', amount: amount, date: new Date().toLocaleString() });
+            updateTransactionHistory();
+            updateMessage('Withdrawal successful: $' + amount.toFixed(2));
+            currentAmount = '';
+        }
+        
+        function deposit() {
+            if (!currentAmount || isNaN(parseFloat(currentAmount))) {
+                updateMessage('Please enter a valid amount');
+                return;
+            }
+            
+            const amount = parseFloat(currentAmount);
+            if (amount <= 0) {
+                updateMessage('Amount must be positive');
+                return;
+            }
+            
+            balance += amount;
+            updateBalance();
+            transactions.push({ type: 'Deposit', amount: amount, date: new Date().toLocaleString() });
+            updateTransactionHistory();
+            updateMessage('Deposit successful: $' + amount.toFixed(2));
+            currentAmount = '';
+        }
+        
+        function checkBalance() {
+            updateMessage('Current balance: $' + balance.toFixed(2));
+        }
+        
+        function showHistory() {
+            updateMessage('Showing transaction history');
+        }
+        
+        function updateTransactionHistory() {
+            const transactionList = document.getElementById('transaction-list');
+            transactionList.innerHTML = '';
+            
+            // Show only the last 5 transactions
+            const recentTransactions = transactions.slice(-5);
+            
+            recentTransactions.forEach(transaction => {
+                const transactionItem = document.createElement('div');
+                transactionItem.className = 'transaction-item';
+                
+                const type = document.createElement('span');
+                type.textContent = transaction.type;
+                
+                const amount = document.createElement('span');
+                amount.textContent = '$' + transaction.amount.toFixed(2);
+                
+                if (transaction.type === 'Withdrawal') {
+                    amount.style.color = '#e74c3c';
+                } else if (transaction.type === 'Deposit') {
+                    amount.style.color = '#27ae60';
+                }
+                
+                transactionItem.appendChild(type);
+                transactionItem.appendChild(amount);
+                
+                transactionList.appendChild(transactionItem);
+            });
+        }
+        
+        // Initialize the ATM
+        updateBalance();
+        updateTransactionHistory();
+    </script>
+</body>
+</html>
